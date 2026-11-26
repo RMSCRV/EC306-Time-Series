@@ -1,0 +1,7 @@
+estimation,model,RMSE,MAE,RMSE_rel_to_Mean
+Fixed 1960-2006,AR,2.396,1.596,0.843
+Fixed 1960-2006,MA,2.462,1.64,0.866
+Fixed 1960-2006,Mean,2.842,1.881,1.0
+Estimated again each quarter,AR,2.362,1.596,0.856
+Estimated again each quarter,MA,2.421,1.604,0.877
+Estimated again each quarter,Mean,2.759,1.796,1.0

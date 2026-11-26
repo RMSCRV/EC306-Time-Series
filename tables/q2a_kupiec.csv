@@ -1,0 +1,4 @@
+model,N,misses,below,above,expected_misses,coverage,LR_uc,p_value
+AR,52,5,5,0,10.4,0.904,4.149,0.042
+MA,52,5,5,0,10.4,0.904,4.149,0.042
+Mean,52,5,5,0,10.4,0.904,4.149,0.042
