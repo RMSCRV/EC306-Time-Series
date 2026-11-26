@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{EC306 Time Series Assignment}
+\author{Pedro Ramos Cervero\\
+U5593619\\
+\texttt{Pedro.Ramos-Cervero@warwick.ac.uk}}\\
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+% =================================================
+% UNEMPLOYMENT 
+% =================================================
+\section{Forecasting unemployment}
+% =================================================
+% GDP
+% =================================================
+\section{GDP Forecasts}
+% =================================================
+% STRUCTURAL SHOCKS
+% =================================================
+\section{Structural Shocks}
+
+\newpage
+% =================================================
+% REFERENCES
+% =================================================
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{apalike}
+\bibliography{references}
+% =================================================
+% APPENDIX
+% =================================================
+\appendix
+
+\end{document}
