@@ -1,0 +1,15 @@
+sheet,series,description,units,first,last,n_obs,n_missing_inside,missing_dates,last_value
+Monthly,BAA,Moody's Baa corporate bond yield,%,1959-12,2026-10,803,0,,6.59
+Monthly,FEDFUNDS,Effective federal funds rate,%,1959-12,2026-10,803,0,,3.88
+Monthly,GS10,10-year Treasury yield,%,1959-12,2026-10,803,0,,5.13
+Monthly,M2REAL,Real M2 money stock,"bn 1982-84 $, SA",1959-12,2026-09,801,1,2025-10,6962.2
+Monthly,NONBORRES,Nonborrowed reserves,"bn $, SA",1959-12,2026-09,802,0,,2960.5
+Monthly,TOTRESNS,Total reserves of depository institutions,"bn $, NSA",1959-12,2026-09,802,0,,2966.8
+Monthly,UNRATE,Unemployment rate,"%, SA",1959-12,2026-10,802,1,2025-10,4.1
+Monthly,CMOEnergy,World energy commodity price index,"index, nominal USD",1960-01,2021-02,734,0,,79.2094799973818
+Monthly,CMONonEnergy,World non-energy commodity price index,"index, nominal USD",1960-01,2021-02,734,0,,104.203946103768
+Quarterly,A191RI1Q225SBEA,GDP deflator inflation,"% change, SAAR",1959Q4,2026Q3,268,0,,2.2
+Quarterly,B009RC1Q027SBEA,Nonresidential investment: structures,"bn $ nominal, SAAR",1959Q4,2026Q3,268,0,,965.987
+Quarterly,GDPC1,Real GDP,"bn chained 2017 $, SAAR",1959Q4,2026Q3,268,0,,24611.077
+Quarterly,GPDI,Gross private domestic investment,"bn $ nominal, SAAR",1959Q4,2026Q3,268,0,,6141.723
+Quarterly,Y033RC1Q027SBEA,Nonresidential investment: equipment,"bn $ nominal, SAAR",1959Q4,2026Q3,268,0,,2051.286
