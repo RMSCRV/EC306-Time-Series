@@ -1,0 +1,29 @@
+,m=0,m=1,m=2,m=3,average m=1-3
+unemployment change,-8.22,-51.06,-74.46,-78.61,-68.04
+unemployment change + credit spread,-0.5,-42.8,-77.57,-77.94,-66.1
+unemployment change + real M2 growth,-19.47,-46.98,-75.02,-74.07,-65.36
+unemployment change + term spread,-16.52,-52.58,-67.61,-66.17,-62.12
+unemployment change + energy price growth,-0.49,-40.08,-65.18,-66.46,-57.24
+unemployment change + non-energy price growth,0.18,-40.6,-65.44,-65.04,-57.03
+unemployment change + reserves growth,0.48,-39.11,-64.66,-63.71,-55.83
+term spread + credit spread,-15.91,-18.87,-44.38,-36.56,-33.27
+credit spread + real M2 growth,-8.61,-4.77,-36.17,-28.46,-23.13
+credit spread,4.23,0.92,-28.2,-26.68,-17.99
+credit spread + energy price growth,8.42,5.26,-19.21,-13.7,-9.22
+real M2 growth,-12.02,-6.82,-8.29,-10.53,-8.55
+term spread + real M2 growth,-15.62,-8.25,-8.22,-7.33,-7.93
+credit spread + non-energy price growth,8.86,6.95,-17.42,-12.98,-7.82
+credit spread + reserves growth,9.43,6.84,-17.63,-12.45,-7.74
+term spread,-12.54,-9.55,-7.33,-4.71,-7.2
+term spread + reserves growth,-4.57,-5.21,-2.17,1.2,-2.06
+term spread + non-energy price growth,-4.4,-4.75,-2.88,1.82,-1.93
+term spread + energy price growth,-5.59,-4.68,-2.29,1.51,-1.82
+real M2 growth + non-energy price growth,-1.52,1.7,-4.7,-0.66,-1.22
+real M2 growth + energy price growth,-1.32,1.81,-3.89,-0.26,-0.78
+real M2 growth + reserves growth,-1.73,1.79,-3.38,-0.67,-0.75
+non-energy price growth,4.84,4.9,4.76,3.79,4.49
+energy price growth,3.98,4.04,5.17,4.74,4.65
+reserves growth,5.21,4.95,5.01,4.76,4.91
+energy price growth + non-energy price growth,8.64,8.36,9.95,8.73,9.01
+reserves growth + energy price growth,9.17,8.57,10.15,9.58,9.43
+reserves growth + non-energy price growth,10.05,9.95,9.84,8.62,9.47
