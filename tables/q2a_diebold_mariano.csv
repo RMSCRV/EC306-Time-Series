@@ -1,4 +1,0 @@
-A,B,mean_d (MSE_A - MSE_B),DM*,p_value,lower_MSE,significant_5pct
-AR,MA,-0.317,-1.687,0.098,AR,False
-AR,Mean,-2.335,-2.153,0.036,AR,True
-MA,Mean,-2.018,-2.048,0.046,MA,True

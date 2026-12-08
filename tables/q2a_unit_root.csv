@@ -1,0 +1,5 @@
+test,lags,statistic,p
+"Log GDP, trend, ADF (AIC lags)",4,-4.354,0.003
+"Log GDP, trend, ADF (BIC lags)",2,-3.6,0.03
+"Growth, DF (no lags)",0,-10.522,0.0
+"Growth, ADF (AIC lags)",1,-6.746,0.0
