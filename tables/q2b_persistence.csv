@@ -1,0 +1,4 @@
+,alpha + beta,half-life (quarters)
+AR(2) + GARCH,0.978,31.625
+AR(2) + GARCH + break,0.226,0.466
+AR(2) + GARCH-t + break,0.234,0.478

@@ -1,0 +1,6 @@
+,LR,p
+drop fat tails,0.3789,0.2691
+drop clustering,0.226,0.8931
+drop both,0.6049,0.8953
+drop break (general model),16.6692,
+drop break (break-only model),50.1723,

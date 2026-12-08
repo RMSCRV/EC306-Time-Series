@@ -1,0 +1,6 @@
+,parameters,log likelihood,BIC
+AR(2),4.0,-477.15,975.2
+AR(2) + break,5.0,-452.06,930.25
+AR(2) + GARCH,6.0,-461.45,954.26
+AR(2) + GARCH + break,7.0,-451.95,940.48
+AR(2) + GARCH-t + break,8.0,-451.76,945.32
