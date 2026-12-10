@@ -1,10 +1,18 @@
-\documentclass{article}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.2cm]{geometry}
 \usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{natbib}
+\usepackage{url}
+\graphicspath{{../figures/}{figures/}}
 
 \title{EC306 Time Series Assignment}
 \author{Pedro Ramos Cervero\\
 U5593619\\
-\texttt{Pedro.Ramos-Cervero@warwick.ac.uk}}\\
+\texttt{Pedro.Ramos-Cervero@warwick.ac.uk}}
 \date{December 2026}
 
 \begin{document}
@@ -28,6 +36,83 @@ c) UMIDAS, on monthly unempl and credit spread (feature engineered), re-estimate
 % GDP
 % =================================================
 \section{GDP Forecasts}
+
+The target is annualised growth, $g_t = 400\,\Delta\ln Y_t$, with $Y_t$ real GDP. Every model is selected and estimated on 1960q1--2006q4. Its parameters are then held fixed, and each quarter of 2007q1--2019q4 is forecast from data up to the previous quarter.
+
+% -------------------------------------------------
+\subsection{AR and MA forecasts}
+
+Growth is stationary, while the evidence on log GDP is mixed (Table~\ref{tab:q2a_df}). Around a trend, the augmented Dickey--Fuller test \citep{dickey1979} rejects a unit root in log GDP for some lag lengths but not for others. Growth rejects at every lag. I therefore model growth, which is stationary under either reading of the level.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Series, 1960--2006 & Deterministic terms & Lags & ADF statistic & $p$ \\
+\midrule
+Log GDP & Constant, trend & 0 & & 0.47 \\
+ & & 1 & & 0.125 \\
+ & & 2 (BIC) & $-3.60$ & 0.030 \\
+ & & 4 (AIC) & $-4.35$ & 0.003 \\
+ & & 8 & & 0.071 \\
+Growth & Constant & 0 & $-10.52$ & $<0.001$ \\
+ & & 1 (AIC) & $-6.75$ & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\caption{Unit-root tests. $H_0$: unit root.}
+\label{tab:q2a_df}
+\end{table}
+
+Its memory is short. The autocorrelations are 0.26 and 0.24 at lags one and two and lie inside the 95\% band beyond (Figure~\ref{fig:q2a_acf}). BIC \citep{schwarz1978} selects an AR(2) and an MA(2), almost tied (991.1 against 991.5):
+\begin{equation*}
+g_t - 3.35 = 0.21\,(g_{t-1}-3.35) + 0.19\,(g_{t-2}-3.35) + e_t, \qquad g_t = 3.35 + e_t + 0.22\,e_{t-1} + 0.22\,e_{t-2},
+\end{equation*}
+with $\hat\sigma = 3.19$ and $3.20$. The interval is $\hat g_{t|t-1} \pm 1.2816\,\hat\sigma$.\footnote{All four lag coefficients exceed twice their standard errors. The AR roots lie outside the unit circle and the MA root makes the model invertible. AIC \citep{akaike1974} keeps the AR(2) but prefers an MA(8), by 1.7 points for six extra coefficients.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2a_growth_acf_pacf}
+\caption{Growth (dashed line: 2007q1) and its ACF and PACF on 1960--2006, with 95\% bands.}
+\label{fig:q2a_acf}
+\end{figure}
+
+Both models leave no autocorrelation in the residuals: every Ljung--Box $p$-value at 4, 8 and 12 lags exceeds 0.17 \citep{ljung1978}. However, the residuals are not identically distributed (Figure~\ref{fig:q2a_resid}). They are much larger before 1984 than after, and their histogram has a taller centre and longer tails than the normal. This matters for the interval rather than the point forecast.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2a_residuals}
+\caption{AR(2) residuals, 1960--2006, and their histogram against the normal density.}
+\label{fig:q2a_resid}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+2007q1--2019q4 & RMSE & MAE & Mean width & Coverage (target 80\%) & Misses \\
+\midrule
+AR(2) & 2.40 & 1.60 & 8.18 & 90.4\% & 5 \\
+MA(2) & 2.46 & 1.64 & 8.19 & 90.4\% & 5 \\
+\bottomrule
+\end{tabular}
+\caption{One-quarter-ahead forecasts with 80\% intervals, parameters fixed on 1960--2006.}
+\label{tab:q2a}
+\end{table}
+
+The AR(2) forecasts marginally better (Table~\ref{tab:q2a}), but the margin carries little information. To see why, write the AR(2) as a moving average of past shocks, $g_t = \mu + \sum_{j\ge0}\psi_j e_{t-j}$. Its first two weights, $\psi_1 = 0.21$ and $\psi_2 = 0.23$, nearly reproduce the MA(2) coefficients of 0.22 and 0.22. With persistence this weak the two models are close to the same predictor (Figure~\ref{fig:q2a}). I still prefer the AR(2): it forecasts from observed growth, while the MA(2) forecasts from shocks it must first back out of the data.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2a_forecasts}
+\caption{Growth, AR(2) and MA(2) forecasts and 80\% intervals. Grey: 2008q1--2009q2.}
+\label{fig:q2a}
+\end{figure}
+
+The intervals tie, and neither is accurate. Both cover 90\% rather than 80\%, and both miss the same five quarters, all from below: four in 2008--09 and 2014q1. The cause lies in the estimation sample. One $\hat\sigma$ averages the volatile 1960s and 1970s with the calm years after 1984 \citep{mcconnell2000}. The interval is therefore too wide in normal years and too narrow in a crisis such as 2008--09.
+
+
 % =================================================
 % STRUCTURAL SHOCKS
 % =================================================
