@@ -14,6 +14,16 @@ U5593619\\
 % UNEMPLOYMENT 
 % =================================================
 \section{Forecasting unemployment}
+
+a) the AR(2) is narrowly better than the MA(2) but not decisive. Practically a tie with the same interval width and over-coverage but both miss 08-09
+ACF, PACF figure with growth stationary, memory about 2 quarters. BIC picks AR(2) and MA(2), AIC AR(2). both stationary and invertible respectibly. Ljung box test. 
+Outside of high vol regime interval is too wide. 
+Great moderation 1984. for part b let the variance change. 
+
+b) keep AR(2) mean and let error variance fall in 1984. Narrower intervals and better coverage vs nominal. Forecast on RMSE is not worse. Garch and fat tails (t-dist) and break. then test down to see what's the smallest best model. No significance claim for out of sample gain. AR2 pools to vol regimes while what looks like vol clustering is a one-off fall in var. LR and BIC tests to come down to AR2+ break  which is marginally worse on LL but better in BIC. Limits of model. variance model doesn't warn of a recession, most misses still below the interval. 
+
+c) UMIDAS, on monthly unempl and credit spread (feature engineered), re-estimated each quarter. Useful when quarter started not for quarter ahead. intuitive. Most of the gain comes from 08-09 bc model already did a decent job outside of crisis. which is useful. State the assumptions, timing and method to choose series, results by month. UMIDAS vs restricted? Don't say gain is signigicant as we didn't test. Sereis chosen by BIC. unemployment and credit spread as useful indicators most. Why mon indicators fail (ZLB, QE, ample reserves regime)
+
 % =================================================
 % GDP
 % =================================================
