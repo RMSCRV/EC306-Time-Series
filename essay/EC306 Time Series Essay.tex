@@ -69,6 +69,60 @@ MA(2) & 2.46 & 1.64 & 8.19 & 90.4\% & 5 \\
 The AR(2) forecasts marginally better (Table~\ref{tab:q2a}). Its Wold weights, $\psi_1 = 0.21$ and $\psi_2 = 0.23$, nearly reproduce the MA(2) coefficients, so the two are close to the same predictor (Figure~\ref{fig:A_fc}). I prefer the AR(2) because it uses observed growth rather than estimated shocks.
 
 The intervals tie and neither is accurate: both cover 90\% rather than 80\%, yet miss four quarters of 2008--09. One constant $\hat\sigma$ pools the volatile years before 1984 with the Great Moderation \citep{mcconnell2000}, so the interval is too wide in calm years and too narrow in a crisis.
+% -------------------------------------------------
+\subsection{A model with a more accurate interval}
+
+The AR(2) errors point to a one-off fall in variance rather than to clustering. Their standard deviation halves after 1984, and their squares are autocorrelated over 1960--2006 but not within either period (Table~\ref{tab:A_errors}).
+
+I nest three features and test down \citep{hendry1995}: a variance break in 1984q1 \citep{mcconnell2000}, GARCH(1,1) clustering \citep{bollerslev1986} and Student-$t$ tails \citep{bollerslev1987}. Mean and variance are estimated jointly by maximum likelihood (Table~\ref{tab:q2b_spec}):
+\begin{equation*}
+\begin{gathered}
+g_t = c + \phi_1 g_{t-1} + \phi_2 g_{t-2} + \varepsilon_t, \qquad \varepsilon_t = \sigma_t z_t, \qquad D_t = \mathbf{1}\{t \ge 1984\text{q}1\}.
+\end{gathered}
+\end{equation*}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llcccc}
+\toprule
+Model & Variance $\sigma_t^2$ & $z_t$ & $k$ & $\ln L$ & BIC \\
+\midrule
+AR(2), part (a) & $\omega$ & Normal & 4 & $-477.2$ & 975.2 \\
++ break & $\omega+\delta D_t$ & Normal & 5 & $-452.1$ & 930.3 \\
++ GARCH & $\omega+\alpha\varepsilon_{t-1}^2+\beta\sigma_{t-1}^2$ & Normal & 6 & $-461.5$ & 954.3 \\
++ GARCH + break & $\omega+\delta D_t+\alpha\varepsilon_{t-1}^2+\beta\sigma_{t-1}^2$ & Normal & 7 & $-452.0$ & 940.5 \\
+General & As above & $t_\nu$ & 8 & $-451.8$ & 945.3 \\
+\bottomrule
+\end{tabular}
+\caption{Candidate models, 1960--2006.}
+\label{tab:q2b_spec}
+\end{table}
+
+LR tests and BIC keep only the break. Dropping the break is rejected even in the general model (LR $=16.7$), while dropping clustering and fat tails together is not (LR $=0.60$, nominal $p=0.90$; Table~\ref{tab:A_lr}). The break leaves no autocorrelation in the squared standardised residuals (Figure~\ref{fig:A_hist}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+2007q1--2019q4 & AR(2) & AR(2) + break (chosen) & General \\
+\midrule
+RMSE & 2.40 & 2.35 & 2.37 \\
+Mean width & 8.18 & 4.77 & 4.71 \\
+Coverage (target 80\%) & 90.4\% & 86.5\% & 84.6\% \\
+Misses below / above & 5 / 0 & 6 / 1 & 7 / 1 \\
+Coverage 2007--09 & 67\% & 67\% & 67\% \\
+Coverage 2010--19 & 97.5\% & 92.5\% & 90.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Out-of-sample accuracy.}
+\label{tab:q2b_eval}
+\end{table}
+
+Out of sample, over 2007q1--2019q4 (52 quarters), the break model has a slightly lower RMSE and a 42\% narrower interval, and its coverage of 86.5\% is closer to the target (Table~\ref{tab:q2b_eval}). The general model adds nothing, so I keep the simpler one.
+
+The gain comes from the calm decade rather than the crisis, where every model covers 67\% (Figure~\ref{fig:A_intervals}). In 2008q4 growth was $-8.9\%$ against the break model's 1.9\%, an error of 5.8 standard deviations. Past GDP measures uncertainty but cannot anticipate a recession, which motivates part (c).
 
 
 % =================================================
@@ -129,7 +183,57 @@ Growth & Constant & 0 & $-10.52$ & $<0.001$ \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{q2a_forecasts}
-\caption{AR(2) and MA(2) one-quarter-ahead forecasts and 80\% intervals, 2007--2019, parameters fixed on 1960--2006. Grey: 2008q1--2009q2. The two models nearly coincide; both intervals miss five quarters, all from below: 2008q1, 2008q3, 2008q4, 2009q1 and 2014q1.}
+\caption{AR(2) and MA(2) one-quarter-ahead forecasts and 80\% intervals, 2007--2019, parameters fixed on 1960--2006. Grey: 2008q1--2009q2. The two models nearly coincide; both intervals miss five quarters: 2008q1, 2008q3, 2008q4, 2009q1 and 2014q1.}
 \label{fig:A_fc}
+\end{figure}
+
+
+% ---- Appendix exhibits for 2(b) ----
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+AR(2) errors & $n$ & Standard deviation & Ljung--Box $p$, squared errors (8 lags) \\
+\midrule
+1960--2006 & 188 & 3.21 & 0.000 \\
+1960--1983 & 96 & 4.10 & 0.234 \\
+1984--2006 & 92 & 1.88 & 0.440 \\
+\bottomrule
+\end{tabular}
+\caption{AR(2) errors by period. The squared errors cluster over the full sample but not within either period, consistent with a one-off fall in variance in 1984 rather than volatility clustering.}
+\label{tab:A_errors}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lllccc}
+\toprule
+Step & From & To & Restriction & LR & $p$ \\
+\midrule
+1 & General & + GARCH + break & Normal tails & 0.38 & 0.27 \\
+2 & + GARCH + break & + break & $\alpha=\beta=0$ & 0.23 & 0.89 \\
+1--2 jointly & General & + break & Both & 0.60 & 0.90 \\
+3 & + break & AR(2) & $\delta=0$ & 50.2 & $<0.001$ \\
+Check & General & General without break & $\delta=0$ & 16.7 & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\caption{Testing down, 1960--2006: each row restricts the model in `From' to the one in `To', $LR = 2(\ell_{\text{From}} - \ell_{\text{To}})$. Steps 1 to 3 reach the AR(2) with a break; the last row checks the break inside the general model. The break date is taken from \citet{mcconnell2000}. In the chosen model $\hat\sigma$ falls from 4.03 to 1.86 in 1984q1}
+\label{tab:A_lr}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{q2b_histograms}
+\caption{Standardised residuals, 1960--2006, against the standard normal density: AR(2) (left) and AR(2) with a variance break (right). The break removes most of the excess peak and tails, and the Ljung--Box $p$-value for the squared standardised residuals rises from below 0.001 to 0.26.}
+\label{fig:A_hist}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{q2b_intervals}
+\caption{Top: growth with 80\% intervals from the AR(2) and the AR(2) with a variance break. Bottom: forecast standard deviations of the AR(2), the break model and the general model; the GARCH standard deviation rises only after the 2008 collapse, peaking at 2.5 in 2009q1. Grey: 2008q1--2009q2.}
+\label{fig:A_intervals}
 \end{figure}
 \end{document}
