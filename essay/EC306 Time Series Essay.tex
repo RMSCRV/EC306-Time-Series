@@ -37,80 +37,38 @@ c) UMIDAS, on monthly unempl and credit spread (feature engineered), re-estimate
 % =================================================
 \section{GDP Forecasts}
 
-The target is annualised growth, $g_t = 400\,\Delta\ln Y_t$, with $Y_t$ real GDP. Every model is selected and estimated on 1960q1--2006q4. Its parameters are then held fixed, and each quarter of 2007q1--2019q4 is forecast from data up to the previous quarter.
+The target is annualised growth, $g_t = 400\,\Delta\ln Y_t$. Models are estimated on 1960q1--2006q4 and forecast 2007q1--2019q4 one quarter ahead, with parameters fixed except in part (c).
 
 % -------------------------------------------------
 \subsection{AR and MA forecasts}
 
-Growth is stationary, while the evidence on log GDP is mixed (Table~\ref{tab:q2a_df}). Around a trend, the augmented Dickey--Fuller test \citep{dickey1979} rejects a unit root in log GDP for some lag lengths but not for others. Growth rejects at every lag. I therefore model growth, which is stationary under either reading of the level.
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabular}{llccc}
-\toprule
-Series, 1960--2006 & Deterministic terms & Lags & ADF statistic & $p$ \\
-\midrule
-Log GDP & Constant, trend & 0 & & 0.47 \\
- & & 1 & & 0.125 \\
- & & 2 (BIC) & $-3.60$ & 0.030 \\
- & & 4 (AIC) & $-4.35$ & 0.003 \\
- & & 8 & & 0.071 \\
-Growth & Constant & 0 & $-10.52$ & $<0.001$ \\
- & & 1 (AIC) & $-6.75$ & $<0.001$ \\
-\bottomrule
-\end{tabular}
-\caption{Unit-root tests. $H_0$: unit root.}
-\label{tab:q2a_df}
-\end{table}
-
-Its memory is short. The autocorrelations are 0.26 and 0.24 at lags one and two and lie inside the 95\% band beyond (Figure~\ref{fig:q2a_acf}). BIC \citep{schwarz1978} selects an AR(2) and an MA(2), almost tied (991.1 against 991.5):
+Growth is stationary (Table~\ref{tab:A_df}). BIC \citep{schwarz1978} selects an AR(2) and an MA(2), almost tied (Figure~\ref{fig:A_acf}):
 \begin{equation*}
 g_t - 3.35 = 0.21\,(g_{t-1}-3.35) + 0.19\,(g_{t-2}-3.35) + e_t, \qquad g_t = 3.35 + e_t + 0.22\,e_{t-1} + 0.22\,e_{t-2},
 \end{equation*}
-with $\hat\sigma = 3.19$ and $3.20$. The interval is $\hat g_{t|t-1} \pm 1.2816\,\hat\sigma$.\footnote{All four lag coefficients exceed twice their standard errors. The AR roots lie outside the unit circle and the MA root makes the model invertible. AIC \citep{akaike1974} keeps the AR(2) but prefers an MA(8), by 1.7 points for six extra coefficients.}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{q2a_growth_acf_pacf}
-\caption{Growth (dashed line: 2007q1) and its ACF and PACF on 1960--2006, with 95\% bands.}
-\label{fig:q2a_acf}
-\end{figure}
-
-Both models leave no autocorrelation in the residuals: every Ljung--Box $p$-value at 4, 8 and 12 lags exceeds 0.17 \citep{ljung1978}. However, the residuals are not identically distributed (Figure~\ref{fig:q2a_resid}). They are much larger before 1984 than after, and their histogram has a taller centre and longer tails than the normal. This matters for the interval rather than the point forecast.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{q2a_residuals}
-\caption{AR(2) residuals, 1960--2006, and their histogram against the normal density.}
-\label{fig:q2a_resid}
-\end{figure}
+\begin{equation*}
+\text{BIC} = 991.1,\ 991.5, \qquad \hat\sigma = 3.19,\ 3.20, \qquad \hat g_{t|t-1} \pm 1.2816\,\hat\sigma .
+\end{equation*}
+Neither leaves residual autocorrelation \citep{ljung1978}, although residuals shrink after 1984 (Figure~\ref{fig:A_resid}).
 
 \begin{table}[H]
 \centering
 \small
 \begin{tabular}{lccccc}
 \toprule
-2007q1--2019q4 & RMSE & MAE & Mean width & Coverage (target 80\%) & Misses \\
+2007q1--2019q4 & RMSE & MAE & Mean width & Coverage (target 80\%) & Misses (all below) \\
 \midrule
 AR(2) & 2.40 & 1.60 & 8.18 & 90.4\% & 5 \\
 MA(2) & 2.46 & 1.64 & 8.19 & 90.4\% & 5 \\
 \bottomrule
 \end{tabular}
-\caption{One-quarter-ahead forecasts with 80\% intervals, parameters fixed on 1960--2006.}
+\caption{Forecast accuracy, 2007--2019.}
 \label{tab:q2a}
 \end{table}
 
-The AR(2) forecasts marginally better (Table~\ref{tab:q2a}), but the margin carries little information. To see why, write the AR(2) as a moving average of past shocks, $g_t = \mu + \sum_{j\ge0}\psi_j e_{t-j}$. Its first two weights, $\psi_1 = 0.21$ and $\psi_2 = 0.23$, nearly reproduce the MA(2) coefficients of 0.22 and 0.22. With persistence this weak the two models are close to the same predictor (Figure~\ref{fig:q2a}). I still prefer the AR(2): it forecasts from observed growth, while the MA(2) forecasts from shocks it must first back out of the data.
+The AR(2) forecasts marginally better (Table~\ref{tab:q2a}). Its Wold weights, $\psi_1 = 0.21$ and $\psi_2 = 0.23$, nearly reproduce the MA(2) coefficients, so the two are close to the same predictor (Figure~\ref{fig:A_fc}). I prefer the AR(2) because it uses observed growth rather than estimated shocks.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{q2a_forecasts}
-\caption{Growth, AR(2) and MA(2) forecasts and 80\% intervals. Grey: 2008q1--2009q2.}
-\label{fig:q2a}
-\end{figure}
-
-The intervals tie, and neither is accurate. Both cover 90\% rather than 80\%, and both miss the same five quarters, all from below: four in 2008--09 and 2014q1. The cause lies in the estimation sample. One $\hat\sigma$ averages the volatile 1960s and 1970s with the calm years after 1984 \citep{mcconnell2000}. The interval is therefore too wide in normal years and too narrow in a crisis such as 2008--09.
+The intervals tie and neither is accurate: both cover 90\% rather than 80\%, yet miss four quarters of 2008--09. One constant $\hat\sigma$ pools the volatile years before 1984 with the Great Moderation \citep{mcconnell2000}, so the interval is too wide in calm years and too narrow in a crisis.
 
 
 % =================================================
@@ -129,5 +87,49 @@ The intervals tie, and neither is accurate. Both cover 90\% rather than 80\%, an
 % APPENDIX
 % =================================================
 \appendix
+\section{GDP forecasts}
+\setcounter{table}{0}\setcounter{figure}{0}
+\renewcommand{\thetable}{A\arabic{table}}\renewcommand{\thefigure}{A\arabic{figure}}
 
+% Appendix exhibits for Question 2(a)
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Series, 1960--2006 & Deterministic terms & Lags & ADF statistic & $p$ \\
+\midrule
+Log GDP & Constant, trend & 0 & & 0.47 \\
+ & & 1 & & 0.125 \\
+ & & 2 (BIC) & $-3.60$ & 0.030 \\
+ & & 4 (AIC) & $-4.35$ & 0.003 \\
+ & & 8 & & 0.071 \\
+Growth & Constant & 0 & $-10.52$ & $<0.001$ \\
+ & & 1 (AIC) & $-6.75$ & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\caption{Augmented Dickey--Fuller tests \citep{dickey1979}, $H_0$: unit root. Around a trend, log GDP rejects at some lag lengths but not others; growth rejects at every lag, so growth is stationary under either reading of the level.}
+\label{tab:A_df}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2a_growth_acf_pacf}
+\caption{Growth (dashed line: 2007q1) and its ACF and PACF on 1960--2006, with 95\% bands. The autocorrelations are 0.26 and 0.24 at lags one and two and lie inside the band beyond. All four lag coefficients of the AR(2) and MA(2) exceed twice their standard errors; the AR roots lie outside the unit circle and the MA(2) is invertible.}
+\label{fig:A_acf}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2a_residuals}
+\caption{AR(2) residuals, 1960--2006, and their histogram against the standard normal. Every Ljung--Box $p$-value at 4, 8 and 12 lags exceeds 0.17 for both models \citep{ljung1978}. The residuals are much larger before 1984 than after, and the histogram has a taller centre and longer tails than the normal.}
+\label{fig:A_resid}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2a_forecasts}
+\caption{AR(2) and MA(2) one-quarter-ahead forecasts and 80\% intervals, 2007--2019, parameters fixed on 1960--2006. Grey: 2008q1--2009q2. The two models nearly coincide; both intervals miss five quarters, all from below: 2008q1, 2008q3, 2008q4, 2009q1 and 2014q1.}
+\label{fig:A_fc}
+\end{figure}
 \end{document}
