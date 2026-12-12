@@ -65,7 +65,7 @@ The intervals tie and neither is accurate: both cover 90\% rather than 80\%, yet
 
 The AR(2) errors point to a one-off fall in variance rather than to clustering. Their standard deviation halves after 1984, and their squares are autocorrelated over 1960--2006 but not within either period (Table~\ref{tab:A_errors}).
 
-I nest three features and test down \citep{hendry1995}: a variance break in 1984q1 \citep{mcconnell2000}, GARCH(1,1) clustering \citep{bollerslev1986} and Student-$t$ tails \citep{bollerslev1987}. Mean and variance are estimated jointly by maximum likelihood (Table~\ref{tab:q2b_spec}):
+I nest three features and test down: a variance break in 1984q1 \citep{mcconnell2000}, GARCH(1,1) clustering \citep{bollerslev1986} and Student-$t$ tails \citep{bollerslev1987}. Mean and variance are estimated jointly by maximum likelihood (Table~\ref{tab:q2b_spec}):
 \begin{equation*}
 \begin{gathered}
 g_t = c + \phi_1 g_{t-1} + \phi_2 g_{t-2} + \varepsilon_t, \qquad \varepsilon_t = \sigma_t z_t, \qquad D_t = \mathbf{1}\{t \ge 1984\text{q}1\}.
@@ -113,7 +113,7 @@ Coverage 2010--19 & 97.5\% & 92.5\% & 90.0\% \\
 
 Out of sample, over 2007q1--2019q4 (52 quarters), the break model has a slightly lower RMSE and a 42\% narrower interval, and its coverage of 86.5\% is closer to the target (Table~\ref{tab:q2b_eval}). The general model adds nothing, so I keep the simpler one.
 
-The gain comes from the calm decade rather than the crisis, where every model covers 67\% (Figure~\ref{fig:A_intervals}). In 2008q4 growth was $-8.9\%$ against the break model's 1.9\%, an error of 5.8 standard deviations. Past GDP measures uncertainty but cannot anticipate a recession, which motivates part (c).
+The gain comes from the calm decade rather than the crisis, where every model covers 67\% (Figure~\ref{fig:A_intervals}). In 2008q4 growth was $-8.9\%$ against the break model's 1.9\%, an error of 5.8 standard deviations. Past GDP observations cannot anticipate a recession, which motivates part (c).
 
 
 % =================================================
@@ -217,7 +217,7 @@ Check & General & General without break & $\delta=0$ & 16.7 & $<0.001$ \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.8\textwidth]{q2b_histograms}
-\caption{Standardised residuals, 1960--2006, against the standard normal density: AR(2) (left) and AR(2) with a variance break (right). The break removes most of the excess peak and tails, and the Ljung--Box $p$-value for the squared standardised residuals rises from below 0.001 to 0.26.}
+\caption{Standardised residuals, 1960--2006, against the standard normal density: AR(2) (left) and AR(2) with a variance break (right). The break removes the excess peak and tails, and the Ljung--Box $p$-value for the squared standardised residuals rises from below 0.001 to 0.26.}
 \label{fig:A_hist}
 \end{figure}
 
