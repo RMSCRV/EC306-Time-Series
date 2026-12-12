@@ -1,11 +1,13 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[a4paper,margin=2.2cm]{geometry}
-\usepackage{graphicx} % Required for inserting images
+\usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{float}
 \usepackage{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
 \usepackage{url}
 \graphicspath{{../figures/}{figures/}}
 
@@ -22,6 +24,17 @@ U5593619\\
 % UNEMPLOYMENT 
 % =================================================
 \section{Forecasting unemployment}
+% -------------------------------------------------
+\subsection{The data and my October forecast}
+
+My October forecast is a distribution (Figure~\ref{fig:q1a}): a 10\% chance that November falls below 4.0, even odds either side of 4.1 and a 10\% chance above 4.2. This places 80\% on 4.0--4.2, so a calibrated range misses one outcome in five. It used indicators outside this dataset (Appendix~\ref{app:forms}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q1a_forms}
+\caption{Unemployment and my November forecast.}
+\label{fig:q1a}
+\end{figure}
 
 % =================================================
 % GDP
@@ -60,6 +73,7 @@ MA(2) & 2.46 & 1.64 & 8.19 & 90.4\% & 5 \\
 The AR(2) forecasts marginally better (Table~\ref{tab:q2a}). Its Wold weights, $\psi_1 = 0.21$ and $\psi_2 = 0.23$, nearly reproduce the MA(2) coefficients, so the two are close to the same predictor (Figure~\ref{fig:A_fc}). I prefer the AR(2) because it uses observed growth rather than estimated shocks.
 
 The intervals tie and neither is accurate: both cover 90\% rather than 80\%, yet miss four quarters of 2008--09. One constant $\hat\sigma$ pools the volatile years before 1984 with the Great Moderation \citep{mcconnell2000}, so the interval is too wide in calm years and too narrow in a crisis.
+
 % -------------------------------------------------
 \subsection{A model with a more accurate interval}
 
@@ -90,7 +104,7 @@ General & As above & $t_\nu$ & 8 & $-451.8$ & 945.3 \\
 \label{tab:q2b_spec}
 \end{table}
 
-LR tests and BIC keep only the break. Dropping the break is rejected even in the general model (LR $=16.7$), while dropping clustering and fat tails together is not (LR $=0.60$, nominal $p=0.90$; Table~\ref{tab:A_lr}). The break leaves no autocorrelation in the squared standardised residuals (Figure~\ref{fig:A_hist}).
+Testing down keeps only the break (Table~\ref{tab:A_lr}). Once the break is in, clustering and fat tails add nothing (LR $=0.60$, $p=0.90$). The clustering in Table~\ref{tab:A_errors} was therefore a single fall in variance in 1984, not persistent volatility.
 
 \begin{table}[H]
 \centering
@@ -115,6 +129,43 @@ Out of sample, over 2007q1--2019q4 (52 quarters), the break model has a slightly
 
 The gain comes from the calm decade rather than the crisis, where every model covers 67\% (Figure~\ref{fig:A_intervals}). In 2008q4 growth was $-8.9\%$ against the break model's 1.9\%, an error of 5.8 standard deviations. Past GDP observations cannot anticipate a recession, which motivates part (c).
 
+% -------------------------------------------------
+\subsection{Updating within the quarter}
+
+Let $m$ be the months of quarter $t$ already published: $m=0$ matches (a) and (b), and $m \ge 1$ are nowcasts. For each $m$ I estimate an unrestricted MIDAS regression by OLS \citep{foroni2015}:
+\begin{equation*}
+g_t = \mu_m + \sum_{j=1}^{p}\rho_{mj}\, g_{t-j} + \sum_{i}\sum_{k=0}^{K-1}\gamma_{imk}\, x_{i,t,m-k} + \varepsilon_{t,m}, \qquad 0 \le p \le 4,\; 1 \le K \le 6 .
+\end{equation*}
+Three months per quarter allow free lag weights, unlike restricted MIDAS \citep{ghysels2004}. Each quarter BIC re-chooses the lags and up to two of seven monthly series (Table~\ref{tab:A_series}). It selects the change in unemployment, with the negative sign of Okun's law \citep{okun1962}, and adds the credit spread from 2008q3 (Figure~\ref{fig:A_coefficients}).
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{RMSE} & & & \\
+\cmidrule(lr){2-4}
+ & 2007--19 & 2007--09 & 2010--19 & Width & Coverage & 2008q4 \\
+\midrule
+AR(2) & 2.40 & 3.93 & 1.68 & 8.18 & 90\% & 2.0 \\
+U-MIDAS, $m=0$ & 2.51 & 3.51 & 2.12 & 7.81 & 92\% & 1.1 \\
+U-MIDAS, $m=1$ & 2.17 & 2.63 & 2.00 & 6.96 & 90\% & $-2.7$ \\
+U-MIDAS, $m=2$ & 1.84 & 2.22 & 1.70 & 6.22 & 94\% & $-6.2$ \\
+U-MIDAS, $m=3$ & 1.79 & 2.02 & 1.71 & 6.07 & 92\% & $-7.7$ \\
+\midrule
+Outcome & & & & & & $-8.9$ \\
+\bottomrule
+\end{tabular}
+\caption{Forecasts by months known.}
+\label{tab:q2c}
+\end{table}
+
+Within-quarter information is useful, but only once the quarter has begun (Table~\ref{tab:q2c}). RMSE falls with each month, by 25\% at $m=3$, but rises at $m=0$. The gain comes entirely from 2007--09, where RMSE halves (Figure~\ref{fig:A_accuracy}). In 2010--19 no update beats the AR(2).
+
+The credit spread is the best single indicator (Table~\ref{tab:A_ind}). This is logical, as the 2008--09 recession began inside the financial system \citep{gilchrist2012,warsh2022}. Real M2 and the term spread fail, likely because the zero lower bound, quantitative easing and interest on reserves cut their link to the policy stance (Table~\ref{tab:A_ind} note).
+
+These gains come from a single recession and revised data (Table~\ref{tab:A_series}) and are not tested for significance. The intervals also remain too wide, covering more than 80\% at every $m$. The next step is to refine both the signals and the variance model.
 
 % =================================================
 % STRUCTURAL SHOCKS
@@ -132,11 +183,24 @@ The gain comes from the calm decade rather than the crisis, where every model co
 % APPENDIX
 % =================================================
 \appendix
-\section{GDP forecasts}
-\setcounter{table}{0}\setcounter{figure}{0}
-\renewcommand{\thetable}{A\arabic{table}}\renewcommand{\thefigure}{A\arabic{figure}}
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\renewcommand{\thetable}{\thesection\arabic{table}}
+\renewcommand{\thefigure}{\thesection\arabic{figure}}
 
+% =================================================
+% Appendix exhibits for Question 1
+% =================================================
+\section{Forecasting Unemployment}
+\subsection*{My Forms forecast}
+\label{app:forms}
+The October forecast came from a mixed-data sampling (MIDAS) regression of November unemployment on September unemployment and on lags of weekly and monthly indicators (initial jobless claims, payrolls and ISM employment). It was checked against the Bloomberg consensus and Kalshi market prices. The data required is not in the assignment file, so the forecast is not re-estimated.
+
+\section{GDP forecasts}
+% =================================================
 % Appendix exhibits for Question 2(a)
+% =================================================
+
 \begin{table}[H]
 \centering
 \small
@@ -173,13 +237,15 @@ Growth & Constant & 0 & $-10.52$ & $<0.001$ \\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{q2a_forecasts}
+\includegraphics[width=0.85\textwidth]{q2a_forecasts}
 \caption{AR(2) and MA(2) one-quarter-ahead forecasts and 80\% intervals, 2007--2019, parameters fixed on 1960--2006. Grey: 2008q1--2009q2. The two models nearly coincide; both intervals miss five quarters: 2008q1, 2008q3, 2008q4, 2009q1 and 2014q1.}
 \label{fig:A_fc}
 \end{figure}
 
+% =================================================
+% Appendix exhibits for 2(b)
+% =================================================
 
-% ---- Appendix exhibits for 2(b) ----
 \begin{table}[H]
 \centering
 \small
@@ -227,4 +293,68 @@ Check & General & General without break & $\delta=0$ & 16.7 & $<0.001$ \\
 \caption{Top: growth with 80\% intervals from the AR(2) and the AR(2) with a variance break. Bottom: forecast standard deviations of the AR(2), the break model and the general model; the GARCH standard deviation rises only after the 2008 collapse, peaking at 2.5 in 2009q1. Grey: 2008q1--2009q2.}
 \label{fig:A_intervals}
 \end{figure}
+
+% =================================================
+% Appendix exhibits for 2(c)
+% =================================================
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Series & Transformation \\
+\midrule
+Unemployment rate & first difference \\
+Term spread (GS10 minus FEDFUNDS) & level \\
+Credit spread (BAA minus GS10) & level \\
+Real M2 & log growth \\
+Total reserves & log growth \\
+Energy commodity prices & log growth \\
+Non-energy commodity prices & log growth \\
+\bottomrule
+\end{tabular}
+\caption{Candidate monthly indicators for the U-MIDAS regressions. BIC selects among the series alone and in pairs, with $0 \le p \le 4$ lags of GDP growth and $1 \le K \le 6$ monthly lags, re-estimated each quarter on an expanding window. Weights are left unrestricted because three months per quarter keeps the number of coefficients small \citep{ghysels2004}. $x_{i,t,m-k}$ is series $i$, $k$ months before the latest published month, running back into quarter $t-1$ when $k \ge m$. The data are the current vintage, not real time, which mainly affects the GDP target. BIC drops lagged GDP in 185 of 208 regressions. On data to 2006q4, a rise of 0.1 points in unemployment in each month of the quarter lowers forecast annualised growth by about 1.8 points.}
+\label{tab:A_series}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & $m=0$ & $m=1$ & $m=2$ & $m=3$ \\
+\midrule
+Credit spread & 0.941 & 0.856 & 0.856 & 0.825 \\
+Unemployment change & 1.140 & 1.093 & 0.992 & 0.954 \\
+Reserves growth & 0.995 & 1.149 & 0.970 & 0.962 \\
+Energy price growth & 1.015 & 1.018 & 0.970 & 0.974 \\
+Non-energy price growth & 0.979 & 1.005 & 0.984 & 1.001 \\
+Term spread & 1.124 & 1.081 & 1.117 & 1.100 \\
+Real M2 growth & 1.198 & 1.228 & 1.290 & 1.291 \\
+\bottomrule
+\end{tabular}
+\caption{RMSE of single-indicator U-MIDAS models relative to the AR(2), 2007--2019; below 1 beats the AR(2). Note: real M2 and the term spread improved BIC before 2007 but fail out of sample. A likely reason, not tested here, is that the zero lower bound (2009--2015), quantitative easing and interest on reserves cut the link between these series and the stance of policy; real M2 grew fastest during the recession, the opposite of its usual signal.}
+\label{tab:A_ind}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2c_accuracy}
+\caption{Left: RMSE by months of the quarter known. Right: GDP growth with the AR(2) and end-of-quarter ($m=3$) U-MIDAS forecasts. Grey: 2008q1--2009q2.}
+\label{fig:A_accuracy}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2c_coefficients}
+\caption{Recursive estimates of the end-of-quarter U-MIDAS model: constant, unemployment-change and credit-spread coefficients, 2007--2019. Grey: 2008q1--2009q2.}
+\label{fig:A_coefficients}
+\end{figure}
+
+\section{Structural Shocks}
+
+% =================================================
+% =================================================
 \end{document}
