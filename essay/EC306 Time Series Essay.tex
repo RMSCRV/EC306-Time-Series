@@ -11,7 +11,7 @@
 \usepackage{url}
 \graphicspath{{../figures/}{figures/}}
 
-\title{EC306 Time Series Assignment}
+\title{EC306 Econometrics II: Time Series\\Vacation Assignment 2026-27}
 \author{Pedro Ramos Cervero\\
 U5593619\\
 \texttt{Pedro.Ramos-Cervero@warwick.ac.uk}}
@@ -35,6 +35,115 @@ My October forecast is a distribution (Figure~\ref{fig:q1a}): a 10\% chance that
 \caption{Unemployment and my November forecast.}
 \label{fig:q1a}
 \end{figure}
+
+% -------------------------------------------------
+\subsection{A univariate model for the two-month forecast}
+
+The unemployment rate $u_t$ is close to a unit root (Table~\ref{tab:q1_feat}), so I model its change $\Delta u_t$. Strictly, a rate bounded between 0 and 100 cannot follow a unit root, but with a root so close to one, mean reversion is so slow it barely matters over two months. Changes build slowly, so an AR term carries momentum while MA terms strip out monthly noise. However, this model cannot capture the asymmetry of the cycle: unemployment spikes in recessions and grinds down slowly in recoveries, so a linear forecast is poor at turning points.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Feature, 1984--2019 & Evidence & Treatment \\
+\midrule
+Persistent level & First autocorrelation 0.995; ADF $p=0.10$ (Table~\ref{tab:A_q1adf}) & Model $\Delta u_t$ \\
+Slow momentum & Autocorrelation of $\Delta u_t$: 0.07 at lag 1, 0.18--0.25 at lags 2--6 & AR and MA terms \\
+Pandemic outlier & 4.4 in 2020m3, 14.8 in 2020m4 & Excluded \\
+Asymmetry & Rises faster than falls & Not captured \\
+\bottomrule
+\end{tabular}
+\caption{Features of the data.}
+\label{tab:q1_feat}
+\end{table}
+
+Among stationary, invertible ARIMA$(p,1,q)$ models with $p,q \le 4$ whose residuals pass Ljung--Box at 12 lags \citep{ljung1978}, BIC \citep{schwarz1978} selects ARIMA(1,1,2), the lowest of all 25 (Table~\ref{tab:A_q1grid}):
+\begin{equation*}
+\Delta u_t = 0.932\,\Delta u_{t-1} + \varepsilon_t - 1.023\,\varepsilon_{t-1} + 0.235\,\varepsilon_{t-2}, \qquad \hat\sigma = 0.143 .
+\end{equation*}
+With $T$ = September 2026, shocks recovered recursively (Appendix~\ref{app:hand}) and future shocks set to zero:
+\begin{align*}
+u_T &= 4.2, \quad \Delta u_T = 0.1, \quad \hat\varepsilon_T = 0.136, \quad \hat\varepsilon_{T-1} = 0.013, \\
+\widehat{\Delta u}_{T+1} &= \phi\,\Delta u_T + \theta_1\hat\varepsilon_T + \theta_2\hat\varepsilon_{T-1} = 0.093 - 0.139 + 0.003 = -0.043, \\
+\widehat{\Delta u}_{T+2} &= \phi\,\widehat{\Delta u}_{T+1} + \theta_2\hat\varepsilon_T = -0.040 + 0.032 = -0.008, \\
+\hat u_{T+2} &= u_T + \widehat{\Delta u}_{T+1} + \widehat{\Delta u}_{T+2} = 4.149, \\
+\operatorname{sd}(e_{T+2}) &= \hat\sigma\sqrt{1 + (1+\phi+\theta_1)^2} = 0.143\sqrt{1 + 0.909^2} = 0.193 .
+\end{align*}
+September's rise was a surprise: the AR term carries it forward (+0.093), but the MA term takes back more ($-0.139$), treating it as noise.
+
+
+% -------------------------------------------------
+\subsection{Estimation sample and the forecast from September 2026}
+
+More data reduces estimation noise only if the dynamics are stable. I choose 1984m1--2019m12 (Table~\ref{tab:q1_samples}). Earlier years are more volatile and widen the range, while starting in 1990 changes nothing. The pandemic cuts the AR coefficient from 0.93 to 0.57 and triples the shock standard deviation, yet removing those months gives the same forecast. The cost is the range ignores the risk of another episode like the pandemic \citep{lenza2022}:
+\begin{equation*}
+4.149 \pm 1.2816 \times 0.193 \;\Longrightarrow\; \text{10\% level } 3.90, \quad \text{point } 4.15, \quad \text{90\% level } 4.40 .
+\end{equation*}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+Estimation sample & AR & Shock s.d. & 10\% level & November & 90\% level \\
+\midrule
+1984--2019 (chosen) & 0.93 & 0.14 & 3.90 & 4.15 & 4.40 \\
+1960--2019 & 0.86 & 0.16 & 3.87 & 4.17 & 4.46 \\
+1990--2019 & 0.93 & 0.14 & 3.91 & 4.16 & 4.41 \\
+1984--2026, pandemic included & 0.57 & 0.50 & 3.29 & 4.21 & 5.13 \\
+1984--2026, pandemic removed & 0.93 & 0.14 & 3.91 & 4.15 & 4.39 \\
+\bottomrule
+\end{tabular}
+\caption{ARIMA(1,1,2) by estimation sample.}
+\label{tab:q1_samples}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q1c_model}
+\caption{Both November forecasts.}
+\label{fig:q1c}
+\end{figure}
+
+% -------------------------------------------------
+\subsection{The November outcome}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llccccc}
+\toprule
+ & & 10\% level & Point & 90\% level & Error & Width \\
+\midrule
+November 2026 & Mine (Forms) & 4.00 & 4.10 & 4.20 & $-0.10$ & 0.20 \\
+(outcome 4.0) & ARIMA(1,1,2) & 3.90 & 4.15 & 4.40 & $-0.15$ & 0.49 \\
+\midrule
+ & & Forecasts & RMSE & MAE & Coverage & Width \\
+\midrule
+2008--2019 & ARIMA(1,1,2) & 143 & 0.234 & 0.176 & 68.5\% & 0.44 \\
+ & No change & 143 & 0.285 & 0.200 & 80.4\% & 0.50 \\
+2022--2026 & ARIMA(1,1,2) & 55 & 0.141 & 0.117 & 92.7\% & 0.49 \\
+ & No change & 55 & 0.129 & 0.102 & 98.2\% & 0.51 \\
+\bottomrule
+\end{tabular}
+\caption{Outcome and two-month-ahead record.}
+\label{tab:q1_nov}
+\end{table}
+
+November came in at 4.0, inside both ranges (Table~\ref{tab:q1_nov}, Figure~\ref{fig:q1d}). Mine was closer and less than half as wide, though 4.0 sat exactly on my 10\% level. One outcome cannot rank the methods. An 80\% range should contain four outcomes in five, so two hits are the expected result, and the errors differ by less than the 0.1.
+
+Over 2008--2019 the ARIMA beats a no-change forecast over 2008--2019 yet covers only 69\%, while since 2022 no change wins and coverage reaches 93\%. One constant variance is too narrow in turbulent years and too wide in calm ones.
+
+I judge my method stronger because it used October indicators that the ARIMA cannot see. However to settle it we would need both methods to forecast many past months using only the data available at the time.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{q1d_outcome}
+\caption{Forecasts and outcome (dotted).}
+\label{fig:q1d}
+\end{figure}
+
 
 % =================================================
 % GDP
@@ -195,6 +304,57 @@ These gains come from a single recession and revised data (Table~\ref{tab:A_seri
 \subsection*{My Forms forecast}
 \label{app:forms}
 The October forecast came from a mixed-data sampling (MIDAS) regression of November unemployment on September unemployment and on lags of weekly and monthly indicators (initial jobless claims, payrolls and ISM employment). It was checked against the Bloomberg consensus and Kalshi market prices. The data required is not in the assignment file, so the forecast is not re-estimated.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{q1b_acf_pacf}
+\caption{ACF and PACF of the level and of the monthly change, 1984--2019, with 95\% bands. The change is positively autocorrelated from lag 2 to about lag 11.}
+\label{fig:A_q1acf}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Series & Lags (BIC) & ADF statistic & $p$ \\
+\midrule
+Level, 1984--2019 & 6 & $-2.55$ & 0.104 \\
+Change, 1984--2019 & 4 & $-5.26$ & $<0.001$ \\
+Level, 1960--2019 & 4 & $-2.97$ & 0.038 \\
+\bottomrule
+\end{tabular}
+\caption{Augmented Dickey--Fuller tests \citep{dickey1979}, $H_0$: unit root. The level test is borderline, it does not reject on 1984--2019 but rejects on 1960--2019.}
+\label{tab:A_q1adf}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Model & BIC & Ljung--Box $p$ (12 lags) & Ljung--Box $p$ (24 lags) \\
+\midrule
+ARIMA(1,1,2) & $-432.3$ & 0.146 & 0.012 \\
+ARIMA(2,1,2) & $-431.3$ & 0.327 & 0.015 \\
+ARIMA(1,1,3) & $-430.5$ & 0.294 & 0.013 \\
+ARIMA(2,1,1) & $-427.8$ & 0.054 & 0.011 \\
+\bottomrule
+\end{tabular}
+\caption{Leading ARIMA$(p,1,q)$ models, 1984--2019. Of 25 candidates ($p,q \le 4$), 21 are admissible (estimation converges and all roots are bigger than 1.01) and 11 of those pass Ljung--Box at 12 lags. Some correlation remains at 24 lags in every model; seasonal terms, not tested here, might remove it at the cost of a longer hand forecast.}
+\label{tab:A_q1grid}
+\end{table}
+
+\subsection*{Recovering the shocks}
+\label{app:hand}
+A shock is the part of the change the model did not predict, $\varepsilon_t = \Delta u_t - \phi\,\Delta u_{t-1} - \theta_1\varepsilon_{t-1} - \theta_2\varepsilon_{t-2}$, with $\phi = 0.9317$, $\theta_1 = -1.0226$ and $\theta_2 = 0.2348$. The recursion runs from 1984. From $\varepsilon_{\text{Apr}} = -0.0101$ and $\varepsilon_{\text{May}} = 0.0094$, and $u$ = 4.3, 4.3, 4.2, 4.1, 4.1, 4.2 from April to September 2026:
+\begin{align*}
+\varepsilon_{\text{Jun}} &= -0.1 - 0.9317(0) + 1.0226(0.0094) - 0.2348(-0.0101) = -0.0880, \\
+\varepsilon_{\text{Jul}} &= -0.1 - 0.9317(-0.1) + 1.0226(-0.0880) - 0.2348(0.0094) = -0.0990, \\
+\varepsilon_{\text{Aug}} &= \phantom{-}0.0 - 0.9317(-0.1) + 1.0226(-0.0990) - 0.2348(-0.0880) = 0.0126, \\
+\varepsilon_{\text{Sep}} &= \phantom{-}0.1 - 0.9317(0) + 1.0226(0.0126) - 0.2348(-0.0990) = 0.1361 .
+\end{align*}
+The two-step error in the level is $e_{T+2} = \varepsilon_{T+2} + (1+\psi_1)\varepsilon_{T+1}$ with $\psi_1 = \phi + \theta_1 = -0.091$, so $\operatorname{Var}(e_{T+2}) = 0.0203 \times 1.8265 = 0.0371$.
 
 \section{GDP forecasts}
 % =================================================
