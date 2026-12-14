@@ -39,7 +39,7 @@ My October forecast is a distribution (Figure~\ref{fig:q1a}): a 10\% chance that
 % -------------------------------------------------
 \subsection{A univariate model for the two-month forecast}
 
-The unemployment rate $u_t$ is close to a unit root (Table~\ref{tab:q1_feat}), so I model its change $\Delta u_t$. Strictly, a rate bounded between 0 and 100 cannot follow a unit root, but with a root so close to one, mean reversion is so slow it barely matters over two months. Changes build slowly, so an AR term carries momentum while MA terms strip out monthly noise. However, this model cannot capture the asymmetry of the cycle: unemployment spikes in recessions and grinds down slowly in recoveries, so a linear forecast is poor at turning points.
+The unemployment rate $u_t$ is close to a unit root (Table~\ref{tab:q1_feat}), so I model its change $\Delta u_t$. A bounded rate cannot strictly have a unit root, but this one is so close that mean reversion is negligible over two months. Changes build slowly, so an AR term carries momentum while MA terms strip out monthly noise. However, a linear model misses the cycle's asymmetry: unemployment spikes in recessions and grinds down in recoveries, so its forecasts lag at turning points.
 
 \begin{table}[H]
 \centering
@@ -62,7 +62,7 @@ Among stationary, invertible ARIMA$(p,1,q)$ models with $p,q \le 4$ whose residu
 \begin{equation*}
 \Delta u_t = 0.932\,\Delta u_{t-1} + \varepsilon_t - 1.023\,\varepsilon_{t-1} + 0.235\,\varepsilon_{t-2}, \qquad \hat\sigma = 0.143 .
 \end{equation*}
-With $T$ = September 2026, shocks recovered recursively (Appendix~\ref{app:hand}) and future shocks set to zero:
+From $T$ = September 2026, with future shocks set to zero (Appendix~\ref{app:hand}):
 \begin{align*}
 u_T &= 4.2, \quad \Delta u_T = 0.1, \quad \hat\varepsilon_T = 0.136, \quad \hat\varepsilon_{T-1} = 0.013, \\
 \widehat{\Delta u}_{T+1} &= \phi\,\Delta u_T + \theta_1\hat\varepsilon_T + \theta_2\hat\varepsilon_{T-1} = 0.093 - 0.139 + 0.003 = -0.043, \\
@@ -131,11 +131,11 @@ November 2026 & Mine (Forms) & 4.00 & 4.10 & 4.20 & $-0.10$ & 0.20 \\
 \label{tab:q1_nov}
 \end{table}
 
-November came in at 4.0, inside both ranges (Table~\ref{tab:q1_nov}, Figure~\ref{fig:q1d}). Mine was closer and less than half as wide, though 4.0 sat exactly on my 10\% level. One outcome cannot rank the methods. An 80\% range should contain four outcomes in five, so two hits are the expected result, and the errors differ by less than the 0.1.
+November came in at 4.0, inside both ranges (Table~\ref{tab:q1_nov}, Figure~\ref{fig:q1d}). Mine was closer and under half as wide, though 4.0 sat on its 10\% edge. One outcome cannot rank the methods. An 80\% range should hit four times in five, and the errors differ by less than the 0.1 rounding.
 
-Over 2008--2019 the ARIMA beats a no-change forecast over 2008--2019 yet covers only 69\%, while since 2022 no change wins and coverage reaches 93\%. One constant variance is too narrow in turbulent years and too wide in calm ones.
+The longer record is mixed. The ARIMA beats no change over 2008--2019 but covers only 69\%, while since 2022 no change wins and coverage reaches 93\%. A constant variance cannot fit both regimes.
 
-I judge my method stronger because it used October indicators that the ARIMA cannot see. However to settle it we would need both methods to forecast many past months using only the data available at the time.
+I judge my method stronger, as it used October indicators the ARIMA cannot see. Proving it needs both methods run over many past months on real-time data.
 
 \begin{figure}[H]
 \centering
