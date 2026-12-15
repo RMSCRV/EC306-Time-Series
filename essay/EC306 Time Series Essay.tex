@@ -20,6 +20,7 @@ U5593619\\
 \begin{document}
 
 \maketitle
+\section{OMG THIS IS SO ANNOYING REWORK EVERYTHING MORE APPENDIX TO MAIN BODY THROW A LOT BACK TO NOTEBOOKS AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA}
 % =================================================
 % UNEMPLOYMENT 
 % =================================================
@@ -272,7 +273,7 @@ Outcome & & & & & & $-8.9$ \\
 
 Within-quarter information is useful, but only once the quarter has begun (Table~\ref{tab:q2c}). RMSE falls with each month, by 25\% at $m=3$, but rises at $m=0$. The gain comes entirely from 2007--09, where RMSE halves (Figure~\ref{fig:A_accuracy}). In 2010--19 no update beats the AR(2).
 
-The credit spread is the best single indicator (Table~\ref{tab:A_ind}). This is logical, as the 2008--09 recession began inside the financial system \citep{gilchrist2012,warsh2022}. Real M2 and the term spread fail, likely because the zero lower bound, quantitative easing and interest on reserves cut their link to the policy stance (Table~\ref{tab:A_ind} note).
+The credit spread is the best single indicator (Table~\ref{tab:A_ind}). This is logical, as the 2008--09 recession began inside the financial system \citep{gilchrist2012}. Real M2 and the term spread fail, likely because the zero lower bound, quantitative easing and interest on reserves cut their link to the policy stance (Table~\ref{tab:A_ind} note).
 
 These gains come from a single recession and revised data (Table~\ref{tab:A_series}) and are not tested for significance. The intervals also remain too wide, covering more than 80\% at every $m$. The next step is to refine both the signals and the variance model.
 
@@ -280,6 +281,42 @@ These gains come from a single recession and revised data (Table~\ref{tab:A_seri
 % STRUCTURAL SHOCKS
 % =================================================
 \section{Structural Shocks}
+
+Under recursive identification, contractionary shocks lowered US output in 1960--2009: a one-point rise in the funds rate reduces output by 0.8\% after two years. The mean response over quarters 4 to 12 is $s = -0.67\%$ (90\% band $-0.91$ to $-0.37$), so I reject $H_0: s \ge 0$.
+
+Every series appears to have a unit root (Table~\ref{tab:A_q3adf}). I still estimate in levels, whose impulse responses stay consistent with or without cointegration \citep{sims1990}. Six lags clear autocorrelation in every equation (Table~\ref{tab:A_q3lags}):
+\begin{equation*}
+z_t = c + \sum_{l=1}^{6} A_l z_{t-l} + B\varepsilon_t, \qquad z_t = (y_t, p_t, pc_t, i_t, m_t)', \qquad B \text{ lower triangular}, \qquad s = \frac{1}{9}\sum_{h=4}^{12}\theta_{y,h}.
+\end{equation*}
+
+I use the ordering of \citet{christiano1999}: the funds rate follows output, prices and commodity prices, so the Fed sees them within the quarter while they respond to its shocks with a lag. This suits output, which barely moves at first, and the response matches theirs in shape and timing (Figure~\ref{fig:q3}). The cost is that anything else the Fed reacts to counts as a shock. The price puzzle suggests this: prices rise for two years, as if the Fed tightened against foreseen inflation \citep{sims1992}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q3_main}
+\caption{Responses to a funds-rate shock.}
+\label{fig:q3}
+\end{figure}
+
+Adding 2009--2019 could weaken the result. At the zero lower bound the rule calls for negative rates, so the VAR reads the floor as tightening, while quantitative easing works through long yields outside the model. From 1960 the estimate barely moves, as the Volcker years dominate. From 1984, $s$ shrinks to $-0.30$ and its band includes zero (Table~\ref{tab:q3}). This suggests the funds rate stopped measuring the policy stance.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Sample & $s$ (\%) & 5\% & 95\% \\
+\midrule
+1960--2009 & $-0.67$ & $-0.91$ & $-0.37$ \\
+1960--2019 & $-0.64$ & $-0.86$ & $-0.40$ \\
+1984--2007 & $-1.20$ & $-1.59$ & $-0.22$ \\
+1984--2009 & $-1.02$ & $-1.48$ & $-0.14$ \\
+1984--2019 & $-0.30$ & $-0.87$ & $0.46$ \\
+\bottomrule
+\end{tabular}
+\caption{Output response $s$ by sample.}
+\label{tab:q3}
+\end{table}
 
 \newpage
 % =================================================
@@ -296,6 +333,12 @@ These gains come from a single recession and revised data (Table~\ref{tab:A_seri
 \counterwithin{figure}{section}
 \renewcommand{\thetable}{\thesection\arabic{table}}
 \renewcommand{\thefigure}{\thesection\arabic{figure}}
+
+% =================================================
+% Reproducibility
+% =================================================
+\section*{Reproducibility}
+All data, code, figures and tables are available at \url{https://github.com/RMSCRV/EC306-Time-Series}. The notebooks in \texttt{notebooks/} (\texttt{q1\_unemployment}, \texttt{q2\_gdp}, \texttt{q2b\_garch}, \texttt{q2c\_umidas} and \texttt{q3\_monetary}) reproduce every figure and table in this essay from \texttt{data/EC306\_2026.xlsx}.
 
 % =================================================
 % Appendix exhibits for Question 1
@@ -474,7 +517,7 @@ Energy commodity prices & log growth \\
 Non-energy commodity prices & log growth \\
 \bottomrule
 \end{tabular}
-\caption{Candidate monthly indicators for the U-MIDAS regressions. BIC selects among the series alone and in pairs, with $0 \le p \le 4$ lags of GDP growth and $1 \le K \le 6$ monthly lags, re-estimated each quarter on an expanding window. Weights are left unrestricted because three months per quarter keeps the number of coefficients small \citep{ghysels2004}. $x_{i,t,m-k}$ is series $i$, $k$ months before the latest published month, running back into quarter $t-1$ when $k \ge m$. The data are the current vintage, not real time, which mainly affects the GDP target. BIC drops lagged GDP in 185 of 208 regressions. On data to 2006q4, a rise of 0.1 points in unemployment in each month of the quarter lowers forecast annualised growth by about 1.8 points.}
+\caption{Candidate monthly indicators for the U-MIDAS regressions. BIC selects among the series alone and in pairs, with $0 \le p \le 4$ lags of GDP growth and $1 \le K \le 6$ monthly lags, re-estimated each quarter on an expanding window. Weights are left unrestricted because three months per quarter keeps the number of coefficients small \citep{ghysels2004}. $x_{i,t,m-k}$ is series $i$, $k$ months before the latest published month, running back into quarter $t-1$ when $k \ge m$. The data are the current revisions, not real time, which mainly affects the GDP target. BIC drops lagged GDP in 185 of 208 regressions. On data to 2006q4, a rise of 0.1 points in unemployment in each month of the quarter lowers forecast annualised growth by about 1.8 points.}
 \label{tab:A_series}
 \end{table}
 
@@ -513,7 +556,103 @@ Real M2 growth & 1.198 & 1.228 & 1.290 & 1.291 \\
 \label{fig:A_coefficients}
 \end{figure}
 
+% =================================================
+% Appendix exhibits for Question 3
+% =================================================
 \section{Structural Shocks}
+
+\subsection{Data}
+
+All series are quarterly; monthly series are averaged within each quarter.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Series \\
+\midrule
+$y$: 100 times log real GDP\\
+$p$: the price level, built by cumulating GDP-deflator inflation\\
+$pc$: 100 times log non-energy commodity prices\\
+$i$: the federal funds rate\\
+$m$: 100 times log real M2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Time-series properties}
+
+No level rejects a unit root, and inflation may be non-stationary (Table~\ref{tab:A_q3adf}), so neither the order of integration nor any cointegration is known. In a VAR in levels the coefficients, and therefore its impulse responses, are estimated consistently whether the series are stationary, integrated or cointegrated \citep{sims1990}.
+
+BIC alone would pick two lags, but the funds-rate equation keeps autocorrelated residuals. Six lags is the shortest length that passes the Ljung--Box test in every equation, and it is also AIC's choice (Table~\ref{tab:A_q3lags}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+ADF $p$-value & $y$ & $p$ & $pc$ & $i$ & $m$ \\
+\midrule
+Level & 0.140 & 0.913 & 0.366 & 0.257 & 0.245 \\
+First difference & 0.000 & 0.216 & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\caption{Unit-root tests, 1960--2009. $H_0$: unit root.}
+\label{tab:A_q3adf}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{cccccccc}
+\toprule
+Lags & BIC & AIC & \multicolumn{5}{c}{Ljung--Box $p$ (8 lags), equation for} \\
+\cmidrule(lr){4-8}
+ & & & $y$ & $p$ & $pc$ & $i$ & $m$ \\
+\midrule
+2 & $-0.008$ & $-0.941$ & 0.131 & 0.020 & 0.840 & 0.000 & 0.018 \\
+3 & 0.313 & $-1.044$ & 0.583 & 0.026 & 0.947 & 0.012 & 0.045 \\
+4 & 0.696 & $-1.085$ & 0.472 & 0.176 & 0.934 & 0.022 & 0.044 \\
+5 & 1.154 & $-1.051$ & 0.431 & 0.923 & 0.952 & 0.013 & 0.087 \\
+6 & 1.463 & $-1.167$ & 0.843 & 0.950 & 0.865 & 0.854 & 0.824 \\
+\bottomrule
+\end{tabular}
+\caption{Lag selection, 1960--2009.}
+\label{tab:A_q3lags}
+\end{table}
+
+\subsection{Identification and test}
+
+The policy shock is scaled to a one-point rise in the funds rate on impact. The test statistic $s$ averages the output response over quarters 4 to 12, when monetary policy is expected to have its effect. I reject $H_0: s \ge 0$ at 5\% if the 95th percentile of $s$ across 1,000 Monte Carlo draws from the estimated VAR lies below zero.
+
+Commodity prices are included because they signal future inflation to the Fed \citep{sims1992}. Prices rise for about two years after the shock (+0.27\% at quarter 8), which is the price puzzle discussed in the main body.
+
+The bands assume a constant error variance. Residual volatility falls after 1984, by about half for the funds rate, so the bands are approximate and could be refined.
+
+\subsection{Local projections}
+\label{app:q3lp}
+
+As a check on the VAR's dynamics. A VAR builds every response by chaining the same one-quarter equations, so errors in those dynamics grow with the horizon. A local projection \citep{jorda2005} instead estimates each horizon $h$ with its own regression:
+\begin{equation*}
+x_{t+h} - x_{t-1} = \alpha_h + \beta_h\, i_t + \gamma_h'(y_t, p_t, pc_t)' + \sum_{l=1}^{6}\delta_{h,l}' z_{t-l} + e_{t+h}.
+\end{equation*}
+$\beta_h$ is the response to the same shock. It gives $s = -0.81\%$ and a trough of $-1.10\%$ at quarter 9, close to the VAR (Figure~\ref{fig:q3}).
+
+\subsection{Adding 2009--2019}
+
+Figure~\ref{fig:A_q3later} shows the identified shocks. From 2008q3 to 2009q3 the model records tightening shocks of 0.8 to 1.7 standard deviations while the Fed was cutting as far as it could. The floor on the funds rate reads as a tightening.
+
+In 2009--2015 the funds rate averaged 0.13\% and barely moved; the standard deviation of its quarterly change was 0.03 points, against 0.34 for the 10-year yield. Policy was working through long-term rates, which the VAR does not include.
+
+The long sample is insensitive to these years because 1979q4--1982q4, when the Fed targeted reserves, supplies 41\% of the squared shocks in the 1960--2019 VAR, against 5\% for 2010--2019. Starting in 1984 removes that period, and the response then weakens and arrives later. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q3_later}
+\caption{Left: identified policy shocks, 1960--2019 VAR, in standard deviations; grey marks 2009--2015. Right: output responses by sample.}
+\label{fig:A_q3later}
+\end{figure}
 
 % =================================================
 % =================================================
