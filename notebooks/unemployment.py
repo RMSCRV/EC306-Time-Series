@@ -48,7 +48,7 @@ def two_step(res, series):
     return full, f.predicted_mean.values, np.sqrt(f.var_pred_mean.values)
 
 
-def backtest(res, u, first, last, rw_from, rw_to, z):
+def backtest(res, u, first, last, rw_from, rw_to, z, detail=False):
     """Two-month-ahead forecasts of a fixed model and of 'no change', with 80% ranges."""
     q_rw = np.quantile(u.loc[rw_from:rw_to].diff(2).dropna(), [0.10, 0.90])
     rows = []
@@ -64,6 +64,8 @@ def backtest(res, u, first, last, rw_from, rw_to, z):
     bt = bt.assign(sq=e ** 2, abs=e.abs(), width=bt.hi - bt.lo,
                    inside=(bt.lo - 1e-9 <= bt.outcome) & (bt.outcome <= bt.hi + 1e-9))
     g = bt.groupby("method", sort=False)
+    if detail:
+        return bt                                   # every forecast, for the coverage tests
     return pd.DataFrame({"forecasts": g.size(), "RMSE": np.sqrt(g.sq.mean()), "MAE": g["abs"].mean(),
                          "coverage": g.inside.mean(), "width": g.width.mean()})
 
