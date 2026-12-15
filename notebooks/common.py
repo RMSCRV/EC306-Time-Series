@@ -70,3 +70,11 @@ def evaluate_interval(y, lo, hi):
            "p_exact_binomial": stats.binomtest(int(x), n, 0.2).pvalue, "p_independence": stats.chi2.sf(ind, 1),
            "p_joint": stats.chi2.sf(uc + ind, 2)}
     return row, hit, loss
+
+
+def variance_break(e, trim=0.15):
+    """sup-LR test for one break in the variance of e (a pandas Series). Returns the first date after the break, sup-LR, 5% value."""
+    e, n = e.dropna(), len(e.dropna())
+    t = np.arange(int(trim * n), int((1 - trim) * n) + 1)                       # middle 70% of dates
+    lr = [n * np.log(np.mean(e ** 2)) - k * np.log(np.mean(e.iloc[:k] ** 2)) - (n - k) * np.log(np.mean(e.iloc[k:] ** 2)) for k in t]
+    return e.index[t[int(np.argmax(lr))]], max(lr), 8.85                         # 5% critical value, 1 restriction, 15% trimming
